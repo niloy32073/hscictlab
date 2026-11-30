@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="bn" data-lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delete your account · HSC ICT Lab</title>
+<meta name="description" content="How to delete your HSC ICT Lab quiz account and its data.">
+<meta name="theme-color" content="#134A3A">
+<meta property="og:title" content="Delete your account · HSC ICT Lab">
+<meta property="og:description" content="How to delete your HSC ICT Lab quiz account and its data.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231B7A57'/%3E%3Cpath fill='%23fff' d='M26 12h12a1.6 1.6 0 0 1 0 3.2h-1v8.1l10 17.3c1.4 2.5-.3 5.4-3.2 5.4H20.2c-2.9 0-4.6-2.9-3.2-5.4l10-17.3v-8.1h-1a1.6 1.6 0 0 1 0-3.2z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --brand-900: #0F3B2E;
+    --brand-800: #134A3A;
+    --brand-700: #16573F;
+    --brand-600: #1B7A57;
+    --brand-500: #1E8562;
+    --brand-200: #C2EBD7;
+    --brand-100: #E8F3EE;
+    --gold: #F2B92C;
+
+    --bg: #F5F8F6;
+    --surface: #FFFFFF;
+    --surface-2: #EEF4F1;
+    --text: #14221C;
+    --text-2: #4A5C54;
+    --text-3: #6B7C74;
+    --line: #DCE6E1;
+    --accent: var(--brand-600);
+    --accent-soft: var(--brand-100);
+    --shadow: 0 1px 2px rgba(16, 40, 30, .06), 0 8px 24px rgba(16, 40, 30, .06);
+    --radius: 18px;
+    --font-bn: "Hind Siliguri", "Noto Sans Bengali", system-ui, sans-serif;
+    --font-en: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0C1512;
+      --surface: #121E19;
+      --surface-2: #17261F;
+      --text: #E6EFEA;
+      --text-2: #A9BDB3;
+      --text-3: #84988E;
+      --line: #22352C;
+      --accent: #7FD6AE;
+      --accent-soft: #16312A;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0C1512;
+    --surface: #121E19;
+    --surface-2: #17261F;
+    --text: #E6EFEA;
+    --text-2: #A9BDB3;
+    --text-3: #84988E;
+    --line: #22352C;
+    --accent: #7FD6AE;
+    --accent-soft: #16312A;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-bn);
+    font-size: 17px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+  html[data-lang="en"] body { font-family: var(--font-en); font-size: 16px; line-height: 1.7; }
+  html[data-lang="bn"] [lang="en"]:not([data-set-lang]) { display: none !important; }
+  html[data-lang="en"] [lang="bn"]:not([data-set-lang]) { display: none !important; }
+
+  a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 6px; }
+
+  /* ── Top bar ─────────────────────────────────────────────── */
+  .topbar {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--brand-800) 92%, transparent);
+    backdrop-filter: saturate(140%) blur(10px);
+    -webkit-backdrop-filter: saturate(140%) blur(10px);
+    color: #fff;
+  }
+  .topbar-inner {
+    max-width: 1160px; margin: 0 auto; padding: 10px 16px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 700; font-family: var(--font-en); letter-spacing: .1px; }
+  .brand .tile { width: 34px; height: 34px; border-radius: 10px; background: var(--brand-100); display: grid; place-items: center; flex: none; }
+  .brand .tile svg { width: 26px; height: 26px; }
+  .spacer { flex: 1; }
+  .seg {
+    display: inline-flex; padding: 3px; border-radius: 999px;
+    background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .18);
+  }
+  .seg button {
+    appearance: none; border: 0; background: transparent; color: rgba(255, 255, 255, .85);
+    font: 600 14px/1 var(--font-bn); padding: 8px 14px; border-radius: 999px; cursor: pointer; min-height: 34px;
+  }
+  .seg button[lang="en"] { font-family: var(--font-en); }
+  .seg button[aria-pressed="true"] { background: #fff; color: var(--brand-800); }
+  .iconbtn {
+    appearance: none; border: 1px solid rgba(255, 255, 255, .18); background: rgba(255, 255, 255, .12);
+    color: #fff; width: 40px; height: 40px; border-radius: 999px; cursor: pointer; display: grid; place-items: center;
+  }
+  .iconbtn svg { width: 20px; height: 20px; }
+
+  /* ── Hero ────────────────────────────────────────────────── */
+  .hero {
+    background:
+      radial-gradient(1200px 400px at 85% -10%, rgba(127, 214, 174, .25), transparent 60%),
+      linear-gradient(180deg, var(--brand-800) 0%, var(--brand-600) 100%);
+    color: #fff;
+    padding: 56px 16px 120px;
+    position: relative; overflow: hidden;
+  }
+  .hero::after {
+    content: ""; position: absolute; inset: auto -10% -1px -10%; height: 90px;
+    background: var(--bg); border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  }
+  .hero-inner { max-width: 1160px; margin: 0 auto; display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: center; position: relative; z-index: 1; }
+  .hero .logo { width: 96px; height: 96px; border-radius: 24px; background: var(--brand-100); display: grid; place-items: center; box-shadow: 0 10px 30px rgba(0, 0, 0, .18); }
+  .hero .logo svg { width: 76px; height: 76px; }
+  .eyebrow { display: inline-flex; gap: 8px; align-items: center; font: 600 13px/1 var(--font-en); letter-spacing: .08em; text-transform: uppercase; color: var(--brand-200); }
+  .hero h1 { margin: 10px 0 8px; font-size: clamp(30px, 5vw, 46px); line-height: 1.15; font-weight: 700; letter-spacing: -.01em; }
+  html[data-lang="en"] .hero h1 { font-family: var(--font-en); letter-spacing: -.02em; }
+  .hero p.lead { margin: 0; color: rgba(255, 255, 255, .9); font-size: 18px; max-width: 640px; }
+  .meta { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .16); font-size: 14px; }
+  .chip svg { width: 16px; height: 16px; }
+
+  /* ── Layout ──────────────────────────────────────────────── */
+  .wrap { max-width: 1160px; margin: -84px auto 0; padding: 0 16px 64px; position: relative; z-index: 2; }
+  .glance {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px;
+    margin-bottom: 28px;
+  }
+  .g {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 16px; box-shadow: var(--shadow);
+  }
+  .g .ic { width: 40px; height: 40px; border-radius: 12px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; margin-bottom: 10px; }
+  .g .ic svg { width: 22px; height: 22px; }
+  .g b { display: block; font-size: 16px; line-height: 1.35; }
+  .g span { display: block; color: var(--text-2); font-size: 14px; line-height: 1.5; margin-top: 4px; }
+
+  .layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 28px; align-items: start; }
+  .toc {
+    position: sticky; top: 76px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 14px 10px; box-shadow: var(--shadow);
+  }
+  .toc h2 { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-3); margin: 4px 10px 8px; font-family: var(--font-en); }
+  .toc ol { list-style: none; margin: 0; padding: 0; counter-reset: t; }
+  .toc li { counter-increment: t; }
+  .toc a {
+    display: flex; gap: 10px; align-items: baseline; padding: 7px 10px; border-radius: 10px;
+    color: var(--text-2); text-decoration: none; font-size: 15px; line-height: 1.4;
+  }
+  .toc a::before { content: counter(t, decimal-leading-zero); font: 600 12px/1 var(--font-en); color: var(--text-3); min-width: 20px; }
+  .toc a:hover { background: var(--surface-2); color: var(--text); }
+  .toc a.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  .toc a.active::before { color: var(--accent); }
+
+  main { min-width: 0; }
+  section.card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 26px 28px; margin-bottom: 18px; box-shadow: var(--shadow);
+  }
+  section.card > h2 {
+    display: flex; align-items: center; gap: 12px;
+    margin: 0 0 12px; font-size: 22px; line-height: 1.3; font-weight: 700;
+  }
+  html[data-lang="en"] section.card > h2 { font-size: 21px; letter-spacing: -.01em; }
+  .num { flex: none; width: 34px; height: 34px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; font: 700 14px/1 var(--font-en); }
+  section.card h3 { font-size: 17px; margin: 22px 0 6px; }
+  section.card p { margin: 0 0 12px; color: var(--text); }
+  section.card ul { margin: 6px 0 12px; padding-left: 1.2em; }
+  section.card li { margin: 4px 0; }
+  section.card li::marker { color: var(--accent); }
+  .muted { color: var(--text-2) !important; }
+  .small { font-size: 14px; }
+
+  .note {
+    display: flex; gap: 12px; padding: 14px 16px; border-radius: 14px;
+    background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+    margin: 14px 0;
+  }
+  .note svg { flex: none; width: 22px; height: 22px; color: var(--accent); margin-top: 3px; }
+  .note p { margin: 0; }
+
+  .tablewrap { overflow-x: auto; margin: 10px 0 14px; border: 1px solid var(--line); border-radius: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.55; min-width: 560px; }
+  th, td { text-align: left; vertical-align: top; padding: 11px 14px; border-bottom: 1px solid var(--line); }
+  th { background: var(--surface-2); font-weight: 600; color: var(--text-2); font-size: 14px; }
+  tr:last-child td { border-bottom: 0; }
+  td code, p code, li code { font: 500 13px/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace; background: var(--surface-2); padding: 2px 6px; border-radius: 6px; }
+
+  .yesno { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0; }
+  .yn { border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; background: var(--surface-2); }
+  .yn h4 { margin: 0 0 6px; display: flex; gap: 8px; align-items: center; font-size: 16px; }
+  .yn h4 svg { width: 20px; height: 20px; }
+  .yn.no h4 svg { color: #C43A08; }
+  .yn.yes h4 svg { color: var(--accent); }
+  .yn ul { margin: 0; }
+
+  .contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 10px; }
+  .contact a {
+    display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 14px;
+    border: 1px solid var(--line); background: var(--surface-2); color: var(--text); text-decoration: none;
+  }
+  .contact a:hover { border-color: var(--accent); }
+  .contact .ic { width: 40px; height: 40px; border-radius: 12px; background: var(--accent); color: #fff; display: grid; place-items: center; flex: none; }
+  .contact .ic svg { width: 22px; height: 22px; }
+  .contact small { display: block; color: var(--text-3); font-size: 13px; line-height: 1.3; }
+  .contact strong { display: block; font-weight: 600; word-break: break-all; line-height: 1.4; }
+
+  footer { max-width: 1160px; margin: 0 auto; padding: 8px 16px 40px; color: var(--text-3); font-size: 14px; display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: space-between; }
+  .totop { position: fixed; right: 16px; bottom: 16px; width: 46px; height: 46px; border-radius: 999px; border: 0; background: var(--brand-600); color: #fff; box-shadow: 0 8px 20px rgba(0, 0, 0, .2); cursor: pointer; display: grid; place-items: center; opacity: 0; pointer-events: none; transition: opacity .2s; }
+  .totop.show { opacity: 1; pointer-events: auto; }
+  .totop svg { width: 22px; height: 22px; }
+
+  @media (max-width: 1020px) {
+    .glance { grid-template-columns: repeat(3, 1fr); }
+    .layout { grid-template-columns: 1fr; }
+    .toc { position: static; }
+    .toc ol { columns: 2; column-gap: 8px; }
+  }
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    .hero { padding: 36px 16px 108px; }
+    .hero-inner { grid-template-columns: 1fr; gap: 18px; }
+    .hero .logo { width: 72px; height: 72px; border-radius: 20px; }
+    .hero .logo svg { width: 56px; height: 56px; }
+    .hero p.lead { font-size: 16px; }
+    .glance { grid-template-columns: 1fr 1fr; }
+    .glance .g:last-child { grid-column: 1 / -1; }
+    .toc ol { columns: 1; }
+    section.card { padding: 20px 18px; }
+    section.card > h2 { font-size: 19px; }
+    .yesno { grid-template-columns: 1fr; }
+    .brand .name { display: none; }
+  }
+  @media print {
+    .topbar, .toc, .totop, .seg, .iconbtn { display: none !important; }
+    .hero { background: none; color: #000; padding: 0 0 12px; }
+    .hero::after { display: none; }
+    .hero p.lead, .eyebrow, .chip { color: #000; }
+    .wrap { margin-top: 0; }
+    .layout { grid-template-columns: 1fr; }
+    section.card, .g { box-shadow: none; break-inside: avoid; }
+    body { background: #fff; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="flask" viewBox="22 22 64 64">
+    <path fill="#1B7A57" d="M45,27h18a2.5,2.5 0,0 1,0 5h-1.5v12.5L76.2,70.6c2.2,3.8 -0.5,8.4 -4.9,8.4H36.7c-4.4,0 -7.1,-4.6 -4.9,-8.4L46.5,44.5V32H45a2.5,2.5 0,0 1,0 -5z"/>
+    <path fill="#2FA37A" d="M38.6,59.2c4.2,-2 8.4,-2 12.6,0s8.4,2 12.6,0c2,-1 3.9,-1.4 5.8,-1.3L76.2,70.6c2.2,3.8 -0.5,8.4 -4.9,8.4H36.7c-4.4,0 -7.1,-4.6 -4.9,-8.4z"/>
+    <circle cx="47" cy="70" r="2.6" fill="#E8F3EE"/><circle cx="57.5" cy="66" r="1.8" fill="#E8F3EE"/><circle cx="62" cy="73" r="1.4" fill="#E8F3EE"/>
+  </symbol>
+  <symbol id="i-user-off" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M3 3l18 18M9.9 4.6A4 4 0 0 1 16 8c0 .9-.3 1.8-.8 2.5M5 20c0-3.3 2.7-6 6-6 1 0 1.9.2 2.7.6"/></symbol>
+  <symbol id="i-noads" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></g></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M11 18h2"/></g></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></g></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/></g></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></g></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></g></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></g></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/></g></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M6 14l6-6 6 6"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></symbol>
+</svg>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html" aria-label="HSC ICT Lab">
+      <span class="tile"><svg aria-hidden="true"><use href="#flask"/></svg></span>
+      <span class="name">HSC ICT Lab</span>
+    </a>
+    <span class="spacer"></span>
+    <div class="seg" role="group" aria-label="Language / ভাষা">
+      <button type="button" lang="bn" data-set-lang="bn" aria-pressed="true">বাংলা</button>
+      <button type="button" lang="en" data-set-lang="en" aria-pressed="false">English</button>
+    </div>
+    <button type="button" class="iconbtn" id="themeBtn" aria-label="Toggle dark mode">
+      <svg aria-hidden="true"><use href="#i-moon"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="hero-inner">
+    <div class="logo"><svg aria-hidden="true"><use href="#flask"/></svg></div>
+    <div>
+      <span class="eyebrow"><svg width="16" height="16" aria-hidden="true"><use href="#i-shield"/></svg> HSC ICT Lab</span>
+      <h1><span lang="bn">অ্যাকাউন্ট মুছে ফেলা</span><span lang="en">Delete your account</span></h1>
+      <p class="lead">
+        <span lang="bn">HSC ICT Lab অ্যাপের কুইজের অ্যাকাউন্ট ও তার তথ্য কীভাবে মুছবে।</span>
+        <span lang="en">How to delete your HSC ICT Lab quiz account and its data.</span>
+      </p>
+      <div class="meta"><span class="chip"><svg aria-hidden="true"><use href="#i-calendar"/></svg><span lang="bn">প্রকাশিত: ৩০ নভেম্বর ২০২৬ · অ্যান্ড্রয়েড 1.0.3 ভার্সন থেকে প্রযোজ্য</span><span lang="en">Published: 30 November 2026 · Applies from Android version 1.0.3</span></span></div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="layout">
+    <nav class="toc" aria-label="Contents">
+      <h2><span lang="bn">সূচিপত্র</span><span lang="en">Contents</span></h2>
+      <ol>
+        <li><a href="#app"><span lang="bn">অ্যাপ থেকে</span><span lang="en">From the app</span></a></li>
+        <li><a href="#web"><span lang="bn">অ্যাপ ছাড়া</span><span lang="en">Without the app</span></a></li>
+        <li><a href="#what"><span lang="bn">কী মুছে যায়</span><span lang="en">What is deleted</span></a></li>
+        <li><a href="#keep"><span lang="bn">কী থাকে, কতদিন</span><span lang="en">What is kept, and how long</span></a></li>
+        <li><a href="#time"><span lang="bn">কতদিন লাগে</span><span lang="en">How long it takes</span></a></li>
+      </ol>
+    </nav>
+
+    <main>
+
+      <section class="card" id="app">
+        <h2><span class="num">01</span><span lang="bn">অ্যাপ থেকে</span><span lang="en">From the app</span></h2>
+        <p lang="bn">HSC ICT Lab খোলো → <strong>প্রোফাইল</strong> → <strong>অ্যাকাউন্ট মুছে ফেলো</strong> → নিশ্চিত করো।</p>
+        <p lang="en">Open HSC ICT Lab → <strong>Profile</strong> → <strong>Delete account</strong> → confirm.</p>
+      </section>
+
+      <section class="card" id="web">
+        <h2><span class="num">02</span><span lang="bn">অ্যাপ ছাড়া</span><span lang="en">Without the app</span></h2>
+        <p lang="bn">যে Gmail দিয়ে সাইন-ইন করেছিলে, সেখান থেকে <a href="mailto:support@dbytes.xyz?subject=HSC%20ICT%20Lab%3A%20delete%20my%20account">support@dbytes.xyz</a>-এ লেখো: "আমার HSC ICT Lab অ্যাকাউন্ট মুছে দিন"। অন্য ঠিকানা থেকে লিখলে যাচাইয়ের জন্য তোমার Gmail-এ একটি বার্তা পাঠাব।</p>
+        <p lang="en">From the Gmail you signed in with, write to <a href="mailto:support@dbytes.xyz?subject=HSC%20ICT%20Lab%3A%20delete%20my%20account">support@dbytes.xyz</a>: "Please delete my HSC ICT Lab account". If you write from another address, we will send a message to your Gmail to verify it.</p>
+        <div class="contact">
+          <a href="mailto:support@dbytes.xyz">
+            <span class="ic"><svg aria-hidden="true"><use href="#i-mail"/></svg></span>
+            <span><small lang="bn">ইমেইল</small><small lang="en">Email</small><strong>support@dbytes.xyz</strong></span>
+          </a>
+          <a href="https://wa.me/8801647221465" target="_blank" rel="noopener">
+            <span class="ic"><svg aria-hidden="true"><use href="#i-chat"/></svg></span>
+            <span><small lang="bn">হোয়াটসঅ্যাপ</small><small lang="en">WhatsApp</small><strong>+880 1647-221465</strong></span>
+          </a>
+        </div>
+      </section>
+
+      <section class="card" id="what">
+        <h2><span class="num">03</span><span lang="bn">কী মুছে যায়</span><span lang="en">What is deleted</span></h2>
+        <ul lang="bn">
+          <li>সাইন-ইন অ্যাকাউন্ট, ইমেইল ও ব্যবহারকারী আইডি</li>
+          <li>নাম, কলেজ, বোর্ড ও ফোন নম্বর</li>
+          <li>কুইজের উত্তর, ফলাফল ও বার্তার পছন্দ</li>
+        </ul>
+        <ul lang="en">
+          <li>Sign-in account, email and user ID</li>
+          <li>Name, college, board and phone number</li>
+          <li>Quiz answers, results and message choice</li>
+        </ul>
+      </section>
+
+      <section class="card" id="keep">
+        <h2><span class="num">04</span><span lang="bn">কী থাকে, কতদিন</span><span lang="en">What is kept, and how long</span></h2>
+        <ul lang="bn">
+          <li><strong>বিজয়ীর নাম, যোগাযোগ ও পুরস্কারের হিসাব:</strong> পুরস্কারের অভিযোগ মেটাতে ও প্রতারণা ঠেকাতে সর্বোচ্চ ১২ মাস।</li>
+          <li><strong>ল্যাবের কাজ:</strong> এটি কখনো আমাদের কাছে ছিল না, তোমার ফোনেই থাকে। মুছতে অ্যাপ আনইনস্টল করো।</li>
+        </ul>
+        <ul lang="en">
+          <li><strong>A winner's name, contact and prize record:</strong> at most 12 months, to settle prize complaints and prevent fraud.</li>
+          <li><strong>Your lab work:</strong> we never had it; it stays on your phone. Uninstall the app to remove it.</li>
+        </ul>
+      </section>
+
+      <section class="card" id="time">
+        <h2><span class="num">05</span><span lang="bn">কতদিন লাগে</span><span lang="en">How long it takes</span></h2>
+        <p lang="bn">অনুরোধের <strong>৩০ দিনের মধ্যে</strong> মুছে ফেলি। যে সপ্তাহের কুইজে অংশ নিয়েছ তা চলতে থাকলে, নকল ঠেকাতে সেটি শেষ হওয়ার পর মুছি। মোছার পর আর ফেরানো যায় না।</p>
+        <p lang="en">Within <strong>30 days</strong> of your request. If a quiz week you joined is still running, we delete after it ends, to prevent cheating. Deletion cannot be undone.</p>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<footer>
+  <span>© <span id="yr">2026</span> dBytes · HSC ICT Lab</span>
+  <a href="index.html"><span lang="bn">গোপনীয়তা নীতি</span><span lang="en">Privacy Policy</span></a>
+  <span lang="bn">এই পাতা বাংলা ও ইংরেজিতে। দুই ভাষায় অর্থ একই।</span>
+  <span lang="en">This page is in Bangla and English with the same meaning.</span>
+</footer>
+
+<button class="totop" id="toTop" type="button" aria-label="Back to top"><svg aria-hidden="true"><use href="#i-up"/></svg></button>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  function store(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+
+  // Language: ?lang=en / #en, then the last choice, then the browser's language.
+  function setLang(l) {
+    root.setAttribute('data-lang', l);
+    root.setAttribute('lang', l);
+    document.title = l === 'bn' ? 'অ্যাকাউন্ট মুছে ফেলা · HSC ICT Lab' : 'Delete your account · HSC ICT Lab';
+    document.querySelectorAll('[data-set-lang]').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-set-lang') === l));
+    });
+  }
+  var q = new URLSearchParams(location.search).get('lang');
+  var initial = (q === 'en' || q === 'bn') ? q : (load('pp-lang') || ((navigator.language || '').toLowerCase().indexOf('bn') === 0 ? 'bn' : 'bn'));
+  setLang(initial);
+  document.querySelectorAll('[data-set-lang]').forEach(function (b) {
+    b.addEventListener('click', function () { var l = b.getAttribute('data-set-lang'); setLang(l); store('pp-lang', l); });
+  });
+
+  // Theme toggle (follows the system until chosen).
+  var themeBtn = document.getElementById('themeBtn');
+  function isDark() {
+    var t = root.getAttribute('data-theme');
+    return t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+  function paintIcon() { themeBtn.querySelector('use').setAttribute('href', isDark() ? '#i-sun' : '#i-moon'); }
+  var savedTheme = load('pp-theme');
+  if (savedTheme === 'dark' || savedTheme === 'light') root.setAttribute('data-theme', savedTheme);
+  paintIcon();
+  themeBtn.addEventListener('click', function () {
+    var next = isDark() ? 'light' : 'dark';
+    root.setAttribute('data-theme', next); store('pp-theme', next); paintIcon();
+  });
+
+  // Contents: highlight the section being read.
+  var links = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+  var byId = {};
+  links.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          links.forEach(function (a) { a.classList.remove('active'); });
+          var a = byId[e.target.id]; if (a) a.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-90px 0px -65% 0px' });
+    document.querySelectorAll('main section[id]').forEach(function (s) { io.observe(s); });
+  }
+
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function () { toTop.classList.toggle('show', window.scrollY > 600); }, { passive: true });
+  toTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  document.getElementById('yr').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
