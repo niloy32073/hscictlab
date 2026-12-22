@@ -1,0 +1,8 @@
+{
+  "redirects": [
+    { "source": "/", "destination": "https://hscictlab.com.bd/privacy", "permanent": true },
+    { "source": "/index.html", "destination": "https://hscictlab.com.bd/privacy", "permanent": true },
+    { "source": "/quiz-rules.html", "destination": "https://hscictlab.com.bd/quiz-rules", "permanent": true },
+    { "source": "/delete-account.html", "destination": "https://hscictlab.com.bd/delete-account", "permanent": true }
+  ]
+}
